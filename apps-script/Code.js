@@ -8,7 +8,7 @@ const DETAIL_FIELDS = [
   ['interests', '취미'],
   ['strength', '장점'],
   ['goal', '이번 행사에서 해보고 싶은 일'],
-  ['motivation', '함께하게 된 계기'],
+  ['motivation', 'Geek Byte 팀에 합류하게 된 계기'],
   ['improvement', '보완할 점']
 ];
 const DETAIL_HEADINGS = [...DETAIL_FIELDS.map(([, heading]) => heading), '생년월일 (운영용)'];
