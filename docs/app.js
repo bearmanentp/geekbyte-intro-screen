@@ -7,7 +7,6 @@ const loginButton = login.querySelector('button');
 const workspace = el('workspace');
 const form = el('introduction');
 const status = el('status');
-const detailFields = ['interests', 'strength', 'goal'];
 const storageKey = 'geekbyte-intro-' + role;
 let token = sessionStorage.getItem(storageKey) || '';
 let event = null;
@@ -198,7 +197,9 @@ if (form) {
     if (!event) return;
     const eventAtSubmit = event.id;
     const version = generation;
-    const { name, position, bio, interests, strength, goal } = Object.fromEntries(new FormData(form));
+    const fields = Object.fromEntries(new FormData(form));
+    const { name, bio } = fields;
+    delete fields.photo;
     if (!name.trim() || !bio.trim()) {
       notify('이름과 한 줄 자기소개를 입력하세요.', true);
       return;
@@ -210,8 +211,7 @@ if (form) {
       if (version !== generation) return;
       if (event?.id !== eventAtSubmit) throw new Error('행사가 변경되었습니다. 행사명을 확인해 주세요.');
       receipt ||= crypto.randomUUID();
-      await api('submit', { id: receipt, eventId: eventAtSubmit, name, position, bio, photo,
-        interests, strength, goal });
+      await api('submit', { ...fields, id: receipt, eventId: eventAtSubmit, photo });
       if (version !== generation) return;
       clearForm();
       notify('자기소개가 제출되었습니다.');
@@ -242,10 +242,10 @@ function paintScreen(data) {
   const details = el('details');
   if (details) {
     let hasDetails = false;
-    for (const field of detailFields) {
-      const value = data.profile?.[field] || '';
-      el(field).textContent = value;
-      el(field).parentElement.hidden = !value;
+    for (const field of details.querySelectorAll('dd[id]')) {
+      const value = data.profile?.[field.id] || '';
+      field.textContent = value;
+      field.parentElement.hidden = !value;
       hasDetails ||= Boolean(value);
     }
     details.hidden = !hasDetails;
