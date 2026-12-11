@@ -3,6 +3,12 @@ const INTRO_TAB = '자기소개';
 const SESSION_TTL = 12 * 60 * 60 * 1000;
 const PHOTO_CHUNK = 30000;
 const PHOTO_COLUMNS = 8;
+const DETAILS_COLUMN = 7 + PHOTO_COLUMNS;
+const DETAIL_FIELDS = [
+  ['interests', '관심사'],
+  ['strength', '잘하는 것'],
+  ['goal', '이번 행사에서 해보고 싶은 일']
+];
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('자기소개 운영')
@@ -27,6 +33,7 @@ function setup() {
       ...Array.from({ length: PHOTO_COLUMNS }, (_, i) => '사진 데이터 ' + (i + 1))
     ]);
     if (!intro.isColumnHiddenByUser(7)) intro.hideColumns(7, PHOTO_COLUMNS);
+    ensureDetailHeaders_(intro);
     if (eventSheet.getLastRow() === 1) {
       eventSheet.appendRow([Utilities.getUuid(), '2026 Geek Byte Winter Workshop', true, '']);
     }
@@ -207,12 +214,21 @@ function introductions_(event) {
   return { sheet, items };
 }
 
+function ensureDetailHeaders_(sheet) {
+  if (sheet.getLastColumn() >= DETAILS_COLUMN + DETAIL_FIELDS.length - 1) return;
+  sheet.getRange(1, DETAILS_COLUMN, 1, DETAIL_FIELDS.length)
+    .setValues([DETAIL_FIELDS.map(([, heading]) => heading)])
+    .setFontWeight('bold').setBackground('#172b46').setFontColor('#ffffff');
+  sheet.setColumnWidths(DETAILS_COLUMN, DETAIL_FIELDS.length, 200);
+}
+
 function submit_(request) {
   const event = matchingEvent_(request.eventId);
   if (!isId_(request.id)) fail_('INVALID', '접수 ID를 확인할 수 없습니다.');
   const name = field_(request.name, 24, true);
   const role = field_(request.position, 42, false);
   const bio = field_(request.bio, 100, true);
+  const details = DETAIL_FIELDS.map(([key]) => field_(request[key], 32, false));
   const photo = request.photo || '';
   if (typeof photo !== 'string' || photo.length > PHOTO_CHUNK * PHOTO_COLUMNS ||
       (photo && !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(photo))) {
@@ -224,7 +240,9 @@ function submit_(request) {
     const part = photo.slice(i * PHOTO_CHUNK, (i + 1) * PHOTO_CHUNK);
     return part ? 'p:' + part : '';
   });
-  sheet.appendRow([request.id, event.public.id, new Date(), sheetText_(name), sheetText_(role), sheetText_(bio), ...image]);
+  ensureDetailHeaders_(sheet);
+  sheet.appendRow([request.id, event.public.id, new Date(), sheetText_(name), sheetText_(role), sheetText_(bio),
+    ...image, ...details.map(sheetText_)]);
   SpreadsheetApp.flush();
   return { receipt: request.id };
 }
@@ -236,6 +254,10 @@ function screen_(request) {
   const item = items.find(item => item.id === event.selected);
   const queue = items.map(({ id, name }) => ({ id, name }));
   const profile = item ? { id: item.id, name: item.name, role: item.role, bio: item.bio } : null;
+  if (profile) {
+    const values = sheet.getRange(item.row, DETAILS_COLUMN, 1, DETAIL_FIELDS.length).getValues()[0];
+    DETAIL_FIELDS.forEach(([key], index) => { profile[key] = String(values[index]); });
+  }
   const revision = signature_(JSON.stringify([event.public.id, profile || null]));
   if (profile && revision !== request.revision) {
     const cells = sheet.getRange(item.row, 7, 1, PHOTO_COLUMNS).getValues()[0];
