@@ -5,10 +5,13 @@ const PHOTO_CHUNK = 30000;
 const PHOTO_COLUMNS = 8;
 const DETAILS_COLUMN = 7 + PHOTO_COLUMNS;
 const DETAIL_FIELDS = [
-  ['interests', '관심사'],
-  ['strength', '잘하는 것'],
-  ['goal', '이번 행사에서 해보고 싶은 일']
+  ['interests', '취미'],
+  ['strength', '장점'],
+  ['goal', '이번 행사에서 해보고 싶은 일'],
+  ['motivation', '함께하게 된 계기'],
+  ['improvement', '보완할 점']
 ];
+const DETAIL_HEADINGS = [...DETAIL_FIELDS.map(([, heading]) => heading), '생년월일 (운영용)'];
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('자기소개 운영')
@@ -215,11 +218,10 @@ function introductions_(event) {
 }
 
 function ensureDetailHeaders_(sheet) {
-  if (sheet.getLastColumn() >= DETAILS_COLUMN + DETAIL_FIELDS.length - 1) return;
-  sheet.getRange(1, DETAILS_COLUMN, 1, DETAIL_FIELDS.length)
-    .setValues([DETAIL_FIELDS.map(([, heading]) => heading)])
-    .setFontWeight('bold').setBackground('#172b46').setFontColor('#ffffff');
-  sheet.setColumnWidths(DETAILS_COLUMN, DETAIL_FIELDS.length, 200);
+  const headers = sheet.getRange(1, DETAILS_COLUMN, 1, DETAIL_HEADINGS.length);
+  if (headers.getValues()[0].every((heading, i) => heading === DETAIL_HEADINGS[i])) return;
+  headers.setValues([DETAIL_HEADINGS]).setFontWeight('bold').setBackground('#172b46').setFontColor('#ffffff');
+  sheet.setColumnWidths(DETAILS_COLUMN, DETAIL_HEADINGS.length, 200);
 }
 
 function submit_(request) {
@@ -229,6 +231,7 @@ function submit_(request) {
   const role = field_(request.position, 42, false);
   const bio = field_(request.bio, 100, true);
   const details = DETAIL_FIELDS.map(([key]) => field_(request[key], 32, false));
+  const birthDate = birthDate_(request.birthDate);
   const photo = request.photo || '';
   if (typeof photo !== 'string' || photo.length > PHOTO_CHUNK * PHOTO_COLUMNS ||
       (photo && !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(photo))) {
@@ -242,7 +245,7 @@ function submit_(request) {
   });
   ensureDetailHeaders_(sheet);
   sheet.appendRow([request.id, event.public.id, new Date(), sheetText_(name), sheetText_(role), sheetText_(bio),
-    ...image, ...details.map(sheetText_)]);
+    ...image, ...details.map(sheetText_), birthDate ? "'" + birthDate : '']);
   SpreadsheetApp.flush();
   return { receipt: request.id };
 }
@@ -280,6 +283,16 @@ function field_(value, max, required) {
   const text = typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : '';
   if ((required && !text) || text.length > max) fail_('INVALID', '필수 항목과 입력 길이를 확인하세요.');
   return text;
+}
+
+function birthDate_(value) {
+  if (value === undefined || value === '') return '';
+  if (typeof value === 'string' && /^[1-9]\d{3}-\d{2}-\d{2}$/.test(value)) {
+    const date = new Date(value + 'T00:00:00Z');
+    const today = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');
+    if (!isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value && value <= today) return value;
+  }
+  fail_('INVALID', '생년월일을 확인하세요.');
 }
 
 function sheetText_(text) {
