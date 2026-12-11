@@ -107,8 +107,8 @@ function password_(role) {
   const properties = PropertiesService.getScriptProperties();
   const input = properties.getProperty('INPUT_PASSWORD');
   const screen = properties.getProperty('SCREEN_PASSWORD');
-  if (!input || !screen || input === screen || !properties.getProperty('SESSION_SECRET')) {
-    fail_('SETUP', '운영자가 초기 설정과 서로 다른 비밀번호 두 개를 설정해야 합니다.');
+  if (!input || !screen || !properties.getProperty('SESSION_SECRET')) {
+    fail_('SETUP', '운영자가 초기 설정과 입력용·스크린용 비밀번호를 설정해야 합니다.');
   }
   return role === 'input' ? input : screen;
 }
