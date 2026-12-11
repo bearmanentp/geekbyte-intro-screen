@@ -2,7 +2,7 @@
 
 - [입력](https://bearmanentp.github.io/geekbyte-intro-screen/input.html)
 - [발표 스크린](https://bearmanentp.github.io/geekbyte-intro-screen/screen.html)
-- [운영 시트](https://docs.google.com/spreadsheets/d/18ADIunx0UVaEEf-oC2xn6bIOPqeMu50-wW7QolXWKVk/edit)
+- [운영 시트](https://docs.google.com/spreadsheets/d/1bo7o2SMMPTZFBXtgzbbFJ2BQmfodWWxVvUn83VsEgXU/edit)
 
 GitHub Pages는 `main` 브랜치의 `/docs`에서 두 화면을 제공합니다. 제출과 발표 제어는 Apps Script 웹 앱에서 처리하고 행사와 접수 정보는 운영 시트에 저장합니다. 사진은 선택 사항이며 브라우저에서 정사각형 JPEG로 줄인 뒤 시트의 숨김 열에 저장합니다.
 
@@ -10,7 +10,7 @@ GitHub Pages는 `main` 브랜치의 `/docs`에서 두 화면을 제공합니다.
 
 1. 운영 시트를 연 뒤 **확장 프로그램 → Apps Script**로 이동합니다. 프로젝트 설정의 **스크립트 속성**에서 `INPUT_PASSWORD`와 `SCREEN_PASSWORD`에 서로 다른 값을 넣습니다. 입력 비밀번호는 참가자에게, 스크린 비밀번호는 진행자에게 전달합니다.
 2. 시트를 새로고침하고 **자기소개 운영 → 초기 설정**을 실행합니다. 처음 실행할 때 Google 권한을 승인합니다. `행사`와 `자기소개` 탭이 만들어지고 첫 워크숍이 활성화됩니다.
-3. 웹 앱 배포의 실행 계정은 **나**, 액세스 권한은 **모든 사용자**로 설정합니다. GitHub 사이트는 `docs/config.js`에 있는 `/exec` 주소를 사용합니다. 새 배포 주소가 생길 때 이 파일을 바꿉니다.
+3. 학교 계정의 웹 앱 배포에서 실행 계정은 **나**, 액세스 권한은 **모든 사용자**로 설정합니다. 액세스 승인 후 발급된 `/exec` 주소를 `docs/config.js`에 넣습니다.
 
 ## 행사 당일
 
