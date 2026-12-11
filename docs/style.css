@@ -33,17 +33,6 @@ body { margin: 0; }
 form { display: grid; gap: 16px; }
 label { display: block; font-weight: 700; }
 label small { font-weight: 500; color: var(--ink-muted); }
-.details-form {
-  display: grid;
-  gap: 12px;
-  min-width: 0;
-  margin: 0;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-}
-.details-form legend { padding: 0 5px; font-weight: 750; }
-.details-form legend small { font-weight: 500; color: var(--ink-muted); }
 input, select, textarea, button { font: inherit; }
 input, select, textarea {
   display: block;
