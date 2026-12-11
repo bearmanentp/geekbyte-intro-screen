@@ -1,0 +1,106 @@
+:root {
+  font: 16px/1.5 "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  color: #132c4b;
+  background: #eaf2fb;
+  --blue: #173c68;
+  --line: #c4d6e9;
+  --ink-muted: #3d5876;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.desk {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  padding: 24px 14px;
+  background: linear-gradient(135deg, #eef7ffed, #d9e8f8ed) center / cover,
+    url("./assets/canva-snow.jpg") center / cover;
+}
+.panel {
+  width: min(100%, 490px);
+  padding: clamp(22px, 6vw, 42px);
+  background: #fff;
+  border: 1px solid #d4e1ef;
+  border-radius: 20px;
+  box-shadow: 0 24px 70px #183e6922;
+}
+.panel h1 { margin: 10px 0 24px; font-size: clamp(1.65rem, 5vw, 2.35rem); letter-spacing: -.05em; }
+.brand { margin: 0; color: #285887; font-weight: 760; text-decoration: none; letter-spacing: .025em; }
+.home a:not(.brand) { display: block; text-align: center; margin: 12px 0 0; }
+form { display: grid; gap: 16px; }
+label { display: block; font-weight: 700; }
+label small { font-weight: 500; color: var(--ink-muted); }
+input, select, textarea, button { font: inherit; }
+input, select, textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px 12px;
+  color: inherit;
+  background: #f8fbff;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+textarea { resize: vertical; }
+a, button, input, select, textarea { outline-offset: 3px; }
+:focus-visible { outline: 2px solid #337dd0; }
+button, .primary, .secondary {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 13px;
+  color: var(--blue);
+  background: #fff;
+  font-weight: 730;
+  text-decoration: none;
+  cursor: pointer;
+}
+.primary { background: var(--blue); color: #fff; border-color: var(--blue); padding: 12px 17px; }
+.primary:hover { background: #24568a; }
+button:disabled { cursor: default; opacity: .55; }
+.quiet { background: transparent; }
+.context { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.context button { white-space: nowrap; }
+#photo-preview { object-fit: cover; margin-top: 9px; width: 72px; height: 72px; border-radius: 12px; }
+#status { margin: 16px 0 0; font-size: .95rem; color: #25567c; }
+#status:empty { display: none; }
+#status[data-error="true"] { color: #9d2727; }
+.screen-status { max-width: 100%; padding: 0 12px; }
+.presentation {
+  width: min(100%, 1800px);
+  border-radius: 16px;
+  background: #f4f8fd;
+  overflow: hidden;
+}
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; padding: 14px; }
+.controls label { min-width: min(100%, 220px); flex: 1; }
+.controls select { min-height: 44px; }
+.hint { margin: 0; padding: 12px 14px; color: var(--ink-muted); }
+.stage-wrap { display: grid; place-items: center; background: #090f1a; }
+.stage-wrap:fullscreen { width: 100%; height: 100%; background: #000; }
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 5504 / 1290;
+  background: #213a61 url("./assets/canva-snow.jpg") center 49.999% / 100% auto no-repeat;
+  color: #fff;
+}
+:fullscreen .stage { width: min(100vw, calc(100vh * 5504 / 1290)); }
+.stage::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #12213bc4, #122646a3 55%, #152c4b99); }
+.standby, .profile { position: absolute; inset: 0; }
+.standby { display: grid; align-content: center; justify-items: center; padding: 0 6cqw; text-align: center; }
+.standby p, .event-line { margin: 0; font-weight: 730; font-size: 1.34cqw; color: #e0f0ff; overflow-wrap: anywhere; }
+.standby h1 { margin: .15em 0 0; font-size: 6.4cqw; letter-spacing: -.065em; line-height: 1.08; }
+.profile { display: flex; align-items: center; gap: 4cqw; padding: 2cqw 7cqw; }
+#portrait { width: 15.6cqw; height: 15.6cqw; flex: 0 0 auto; border: .15cqw solid #f5f9ff; border-radius: 1.4cqw; object-fit: cover; background: #d0e1f5; }
+.profile-copy { min-width: 0; flex: 1; }
+.profile h1 { margin: .13em 0; font-size: var(--name-size, 4.9cqw); line-height: 1.14; letter-spacing: -.055em; overflow-wrap: anywhere; }
+.position { margin: .15em 0 0; font-size: 1.65cqw; font-weight: 720; color: #e0f0ff; overflow-wrap: anywhere; }
+.position:empty { display: none; }
+.bio { margin: 1cqw 0 0; font-size: 2.03cqw; font-weight: 630; line-height: 1.36; word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .controls button { flex-grow: 1; } }

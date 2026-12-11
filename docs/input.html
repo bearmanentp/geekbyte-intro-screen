@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>자기소개 입력 · Geek Byte</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body class="desk" data-role="input">
+  <main class="panel">
+    <a class="brand" href="./index.html">Geek Byte</a>
+    <h1>자기소개 입력</h1>
+    <form id="login">
+      <label>입력용 비밀번호 <input name="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+      <button class="primary">입장</button>
+    </form>
+    <section id="workspace" hidden>
+      <div class="context"><strong id="event-title"></strong><button class="quiet" id="logout" type="button">로그아웃</button></div>
+      <form id="introduction">
+        <label>이름 <input name="name" maxlength="24" autocomplete="name" required placeholder="스크린에 표시할 이름"></label>
+        <label>소속 또는 역할 <small>선택</small><input name="position" maxlength="42" autocomplete="organization" placeholder="예: Geek Byte 운영팀"></label>
+        <label>한 줄 자기소개 <textarea name="bio" maxlength="100" rows="3" required placeholder="예: 키보드 만들기와 게임을 좋아합니다."></textarea><small id="length">0 / 100</small></label>
+        <label>사진 <small>선택</small><input type="file" name="photo" accept="image/jpeg,image/png,image/webp,image/avif,image/gif"><img id="photo-preview" alt="선택한 사진 미리보기" hidden></label>
+        <button class="primary">자기소개 제출</button>
+      </form>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

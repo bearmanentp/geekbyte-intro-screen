@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>발표 스크린 · Geek Byte</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body class="desk" data-role="screen">
+  <main class="panel" id="gate">
+    <a class="brand" href="./index.html">Geek Byte</a>
+    <h1>발표 스크린</h1>
+    <form id="login">
+      <label>스크린용 비밀번호 <input name="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+      <button class="primary">입장</button>
+    </form>
+  </main>
+  <section id="workspace" class="presentation" aria-label="발표 스크린" hidden>
+    <header class="controls" id="controls">
+      <label>발표자 <select id="queue"><option value="">대기 화면</option></select></label>
+      <button type="button" id="previous">이전</button>
+      <button type="button" id="next">다음</button>
+      <button type="button" id="fullscreen">전체 화면</button>
+      <button type="button" id="logout" class="quiet">로그아웃</button>
+    </header>
+    <div class="stage-wrap" id="stage-wrap">
+      <article class="stage" id="stage" aria-label="자기소개 슬라이드">
+        <div class="standby" id="standby">
+          <p id="standby-event"></p>
+          <h1>자기소개</h1>
+        </div>
+        <div class="profile" id="profile" hidden>
+          <img id="portrait" alt="" hidden>
+          <div class="profile-copy">
+            <p class="event-line" id="event-title"></p>
+            <h1 id="person"></h1>
+            <p class="position" id="position"></p>
+            <p class="bio" id="bio"></p>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="hint">전체 화면에서 ← / →로 발표자 전환 · Esc로 종료</p>
+  </section>
+  <p id="status" class="screen-status" role="status" aria-live="polite"></p>
+</body>
+</html>
