@@ -7,6 +7,7 @@ const loginButton = login.querySelector('button');
 const workspace = el('workspace');
 const form = el('introduction');
 const status = el('status');
+const detailFields = ['interests', 'strength', 'goal'];
 const storageKey = 'geekbyte-intro-' + role;
 let token = sessionStorage.getItem(storageKey) || '';
 let event = null;
@@ -197,7 +198,7 @@ if (form) {
     if (!event) return;
     const eventAtSubmit = event.id;
     const version = generation;
-    const { name, position, bio } = Object.fromEntries(new FormData(form));
+    const { name, position, bio, interests, strength, goal } = Object.fromEntries(new FormData(form));
     if (!name.trim() || !bio.trim()) {
       notify('이름과 한 줄 자기소개를 입력하세요.', true);
       return;
@@ -209,7 +210,8 @@ if (form) {
       if (version !== generation) return;
       if (event?.id !== eventAtSubmit) throw new Error('행사가 변경되었습니다. 행사명을 확인해 주세요.');
       receipt ||= crypto.randomUUID();
-      await api('submit', { id: receipt, eventId: eventAtSubmit, name, position, bio, photo });
+      await api('submit', { id: receipt, eventId: eventAtSubmit, name, position, bio, photo,
+        interests, strength, goal });
       if (version !== generation) return;
       clearForm();
       notify('자기소개가 제출되었습니다.');
@@ -237,10 +239,19 @@ function paintScreen(data) {
   el('standby-event').textContent = event?.title || '진행 중인 행사가 없습니다';
   el('standby').hidden = Boolean(data.profile);
   el('profile').hidden = !data.profile;
+  let hasDetails = false;
+  for (const field of detailFields) {
+    const value = data.profile?.[field] || '';
+    el(field).textContent = value;
+    el(field).parentElement.hidden = !value;
+    hasDetails ||= Boolean(value);
+  }
+  el('details').hidden = !hasDetails;
+  el('profile').classList.toggle('with-details', hasDetails);
   if (data.profile) {
     const { name, role: position, bio, photo } = data.profile;
     el('person').textContent = name;
-    el('person').style.setProperty('--name-size', name.length > 15 ? '3.65cqw' : '4.9cqw');
+    el('person').classList.toggle('long-name', name.length > 15);
     el('position').textContent = position;
     el('bio').textContent = bio;
     if (photo !== undefined) {

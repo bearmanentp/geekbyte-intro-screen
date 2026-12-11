@@ -33,6 +33,17 @@ body { margin: 0; }
 form { display: grid; gap: 16px; }
 label { display: block; font-weight: 700; }
 label small { font-weight: 500; color: var(--ink-muted); }
+.details-form {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.details-form legend { padding: 0 5px; font-weight: 750; }
+.details-form legend small { font-weight: 500; color: var(--ink-muted); }
 input, select, textarea, button { font: inherit; }
 input, select, textarea {
   display: block;
@@ -99,8 +110,17 @@ button:disabled { cursor: default; opacity: .55; }
 .profile { display: flex; align-items: center; gap: 4cqw; padding: 2cqw 7cqw; }
 #portrait { width: 15.6cqw; height: 15.6cqw; flex: 0 0 auto; border: .15cqw solid #f5f9ff; border-radius: 1.4cqw; object-fit: cover; background: #d0e1f5; }
 .profile-copy { min-width: 0; flex: 1; }
-.profile h1 { margin: .13em 0; font-size: var(--name-size, 4.9cqw); line-height: 1.14; letter-spacing: -.055em; overflow-wrap: anywhere; }
+.profile h1 { margin: .13em 0; font-size: 4.9cqw; line-height: 1.14; letter-spacing: -.055em; overflow-wrap: anywhere; }
+.profile h1.long-name { font-size: 3.65cqw; }
 .position { margin: .15em 0 0; font-size: 1.65cqw; font-weight: 720; color: #e0f0ff; overflow-wrap: anywhere; }
 .position:empty { display: none; }
 .bio { margin: 1cqw 0 0; font-size: 2.03cqw; font-weight: 630; line-height: 1.36; word-break: keep-all; overflow-wrap: anywhere; }
+.with-details { padding-block: 1cqw; }
+.with-details h1 { font-size: 4cqw; }
+.with-details h1.long-name { font-size: 3.1cqw; }
+.with-details .bio { margin-top: .55cqw; font-size: 1.65cqw; }
+.details { display: flex; gap: 1cqw; margin: .8cqw 0 0; }
+.details > div { flex: 1 1 0; min-width: 0; border-top: .055cqw solid #d9eaff99; padding-top: .45cqw; }
+.details dt { color: #d2eaff; font-size: .92cqw; font-weight: 700; }
+.details dd { margin: .18cqw 0 0; font-size: 1.32cqw; line-height: 1.22; font-weight: 720; overflow-wrap: anywhere; }
 @media (max-width: 520px) { .controls button { flex-grow: 1; } }

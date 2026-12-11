@@ -21,6 +21,12 @@
         <label>이름 <input name="name" maxlength="24" autocomplete="name" required placeholder="스크린에 표시할 이름"></label>
         <label>소속 또는 역할 <small>선택</small><input name="position" maxlength="42" autocomplete="organization" placeholder="예: Geek Byte 운영팀"></label>
         <label>한 줄 자기소개 <textarea name="bio" maxlength="100" rows="3" required placeholder="예: 키보드 만들기와 게임을 좋아합니다."></textarea><small id="length">0 / 100</small></label>
+        <fieldset class="details-form">
+          <legend>더 소개하고 싶은 것 <small>선택</small></legend>
+          <label>관심사 <input name="interests" maxlength="32" placeholder="예: 커스텀 키보드, 사진"></label>
+          <label>잘하는 것 <input name="strength" maxlength="32" placeholder="예: 디자인, 문제 해결"></label>
+          <label>이번 행사에서 해보고 싶은 일 <input name="goal" maxlength="32" placeholder="예: 키캡을 직접 만들어 보고 싶어요"></label>
+        </fieldset>
         <label>사진 <small>선택</small><input type="file" name="photo" accept="image/jpeg,image/png,image/webp,image/avif,image/gif"><img id="photo-preview" alt="선택한 사진 미리보기" hidden></label>
         <button class="primary">자기소개 제출</button>
       </form>
