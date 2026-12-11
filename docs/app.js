@@ -239,15 +239,18 @@ function paintScreen(data) {
   el('standby-event').textContent = event?.title || '진행 중인 행사가 없습니다';
   el('standby').hidden = Boolean(data.profile);
   el('profile').hidden = !data.profile;
-  let hasDetails = false;
-  for (const field of detailFields) {
-    const value = data.profile?.[field] || '';
-    el(field).textContent = value;
-    el(field).parentElement.hidden = !value;
-    hasDetails ||= Boolean(value);
+  const details = el('details');
+  if (details) {
+    let hasDetails = false;
+    for (const field of detailFields) {
+      const value = data.profile?.[field] || '';
+      el(field).textContent = value;
+      el(field).parentElement.hidden = !value;
+      hasDetails ||= Boolean(value);
+    }
+    details.hidden = !hasDetails;
+    el('profile').classList.toggle('with-details', hasDetails);
   }
-  el('details').hidden = !hasDetails;
-  el('profile').classList.toggle('with-details', hasDetails);
   if (data.profile) {
     const { name, role: position, bio, photo } = data.profile;
     el('person').textContent = name;
