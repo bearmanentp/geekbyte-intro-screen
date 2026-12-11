@@ -230,7 +230,7 @@ function submit_(request) {
   const name = field_(request.name, 24, true);
   const role = field_(request.position, 42, false);
   const bio = field_(request.bio, 100, true);
-  const details = DETAIL_FIELDS.map(([key]) => field_(request[key], 32, false));
+  const details = DETAIL_FIELDS.map(([key]) => field_(request[key], 32, true));
   const birthDate = birthDate_(request.birthDate);
   const photo = request.photo || '';
   if (typeof photo !== 'string' || photo.length > PHOTO_CHUNK * PHOTO_COLUMNS ||
